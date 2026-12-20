@@ -5,11 +5,16 @@
 
 struct s_map
 {
-    char **temp_map;
     char **map;
     int map_width;
     int map_height;
 }t_map;
+
+struct s_color
+{
+    int floor[3];
+    int ceiling[3];
+}t_color;
 
 struct s_player
 {
@@ -23,15 +28,15 @@ struct s_file
     char *so_texture;
     char *we_texture;
     char *ea_texture;
-    char *floor[3];
-    char *ceiling[3];
 }t_file;
 
 struct s_game
 {
     t_map map;
     t_player player;
-    t_file file;
+    t_file texture_file;
+    t_color color;
+    char **file;
 }t_game;
 
 #endif

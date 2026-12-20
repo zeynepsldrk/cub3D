@@ -6,8 +6,7 @@ int main(int ac, char **arg)
     
     if (parse_checker(ac, arg[1], game))
         return (1);
-    //buraya geldiğinde argüman kontrolü ve harita kontrolü bitmiş olacaktır.
-    insert_map(&game); //kontrolden geçmiş harita ve ayarların structa yerleştirmeyi yapan fonksiyon başlatılacaktır. 
+    //buraya geldiğinde parse işlemleri bitmiş olacak ve game struct'ı dolu olacak parse içinde hata durumları da kontrol edilmiş olacaktır
     //oyunu başlatma işlemleri MinilibX-raycasting-oyuncu hareketleri başlatılacaktır
     //freele
     return (0);

@@ -1,6 +1,7 @@
 #include "cub3d.h"
 
-int isValid(int ac, char *arg)
+//argüman sayısı ve dosya uzantısı kontrolü yapan fonksiyon
+int is_valid(int ac, char *arg)
 {
     if (ac != 2)
     {
@@ -21,26 +22,52 @@ int isValid(int ac, char *arg)
     }
 }
 
-char **copyMap(int fd, char *line)
+//Harita dosyasının  içeriği kontrol edilmeden içindekileri geçici map'e kopyalayan fonksiyon
+char **copy_file(int fd, char *line)
 {
     char **temp;
 
     while ((line = get_next_line(fd)))
     {
-        
+        temp = ft_split(line, '\n');
         free(line);
     }
     return (temp);
 }
 
-int categorize_parser(t_game *game)
+//.cub dosyasının içeriğini ayırarak kontrol eden fonksiyon
+int categorize_parser_checker(t_game *game)
 {
-    
+    //hata olursa game içindeki file'i freele ve 1 döndür
+    //array_free(game->file);
+    t_map temp_map;
+
+    extract_map(game, &temp_map);
+    if(!map_checker(&temp_map))
+    {
+        array_free(game->file);
+        return (0);
+    }
+    if(!extract_texture(game))
+    {
+        array_free(game->file);
+        return (1);
+    }
+    if(!extract_color(game))
+    {
+        array_free(game->file);
+        return (1);
+    }
+    //buraya geldiğinde harita, texture ve color kontrolü bitmiş olacak
+    //file free edilebilir
+    //extract edilirken kontrol edilip game içine yerleştirilecek
+    array_free(game->file);
+    return (0);
 }
 
-int isParserIssue(char *arg, t_game *game)
+int is_parser_issue(char *arg, t_game *game)
 {
-    int fd;
+    int     fd;
     char    *line;
 
     fd = open(arg, O_RDONLY);
@@ -49,11 +76,11 @@ int isParserIssue(char *arg, t_game *game)
         perror("Error: File cant open.");
         return (1);
     }
-    *game.temp_map = copy_map(fd, line);
-    if(!categorize_parser(game))
+    *game->file = copy_file(fd, line);
+    if(!categorize_parser_checker(game))
     {
         close(fd);
-        return (1); //fonksiyon içinde uyarı türlerini yazdırmış olacağım
+        return (1);
     }
     close(fd);
     return (0);
@@ -61,7 +88,7 @@ int isParserIssue(char *arg, t_game *game)
 
 int parse_checker(int ac, char **arg, t_game game)
 {
-    if (is_not_valid(ac, arg[1]))
+    if (is_valid(ac, arg[1]))
         return (1);
     if (is_parser_issue(arg[1], &game))
         return (1);
