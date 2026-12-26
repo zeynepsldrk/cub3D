@@ -3,7 +3,14 @@ NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Iminilibx-linux
 
-SRC = src/parser/main.c \
+SRC = src/main.c \
+		src/parser/parser_categorizer.c \
+		src/parser/parser_checker.c \
+		src/parser/parser_is_map_in_the_end.c \
+		lib/ft_strdup.c \
+		lib/ft_strlcpy.c \
+		lib/ft_strlen.c \
+		lib/ft_substr.c \
     
 OBJ = $(SRC:.c=.o)
 
