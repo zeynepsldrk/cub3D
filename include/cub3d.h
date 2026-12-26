@@ -3,26 +3,27 @@
 
 #include <unistd.h>
 
-struct s_map
+typedef struct s_map
 {
     char **map;
     int map_width;
     int map_height;
 }t_map;
 
-struct s_color
+typedef struct s_color
 {
     int floor[3];
     int ceiling[3];
 }t_color;
 
-struct s_player
+typedef struct s_player
 {
     float coordinates[2];
+    char direction;
     
 }t_player;
 
-struct s_file
+typedef struct s_file
 {
     char *no_texture;
     char *so_texture;
@@ -30,7 +31,7 @@ struct s_file
     char *ea_texture;
 }t_file;
 
-struct s_game
+typedef struct s_game
 {
     t_map map;
     t_player player;

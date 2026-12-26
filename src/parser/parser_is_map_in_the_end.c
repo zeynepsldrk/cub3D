@@ -16,20 +16,6 @@ int is_map_line(char *line)
     return (1);
 }
 
-int is_empty_line(char *line)
-{
-    int i;
-
-    i = 0;
-    while(line[i])
-    {
-        if(line[i] != ' ')
-            return (0);
-        i++;
-    }
-    return (1);
-}
-
 //map dosyanın sonunda mı
 int is_map_in_the_end(t_game *game)
 {
@@ -47,7 +33,7 @@ int is_map_in_the_end(t_game *game)
         return (0);
     while (game->file[i])
     {
-        if (is_empty_line(game->file[i]))
+        if (ft_is_empty_line(game->file[i]) || ft_isspace(game->file[i]))
             i++;
         if (map_started == 0 && is_map_line(game->file[i]))
             map_started = 1;
