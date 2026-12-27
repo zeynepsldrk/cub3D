@@ -13,7 +13,7 @@ int is_valid(int ac, char *arg)
         write(2, "Error: Invalid file input.\n", 27);
         return (1);
     }
-    if (ft_substr(arg, (ft_strlen(arg) - 4), 4) == ".cub")
+    if (ft_strncmp(arg + ft_strlen(arg) - 4, ".cub", 4) == 0)
         return (0);
     else
     {
@@ -23,14 +23,20 @@ int is_valid(int ac, char *arg)
 }
 
 //Harita dosyasının  içeriği kontrol edilmeden içindekileri geçici map'e kopyalayan fonksiyon
-char **copy_file(int fd, char *line)
+char **copy_file(int fd)
 {
     char **temp;
+    char *line;
+    int i;
 
-    while ((line = get_next_line(fd)))
+    i = 0;
+    line = get_next_line(fd);
+    while (line)
     {
         temp = ft_split(line, '\n');
         free(line);
+        i++;
+        line = get_next_line(fd);
     }
     return (temp);
 }
@@ -38,7 +44,6 @@ char **copy_file(int fd, char *line)
 int is_parser_issue(char *arg, t_game *game)
 {
     int     fd;
-    char    *line;
 
     fd = open(arg, O_RDONLY);
     if (fd < 0)
@@ -46,7 +51,7 @@ int is_parser_issue(char *arg, t_game *game)
         perror("Error: File cant open.");
         return (1);
     }
-    *game->file = copy_file(fd, line);
+    game->file = copy_file(fd);
     if(!is_map_in_the_end(game))
     {
         array_free(game->file);
@@ -69,4 +74,3 @@ int parse_checker(int ac, char **arg, t_game *game)
         return (1);
     return (0);
 }
-

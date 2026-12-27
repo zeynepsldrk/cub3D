@@ -1,3 +1,5 @@
+#include "cub3d.h"
+
 int extract_texture(t_game *game)
 {
 
