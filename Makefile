@@ -22,7 +22,7 @@ SRC = src/main.c \
 		lib/ft_strdup.c \
 		lib/ft_strlcpy.c \
 		lib/ft_strlen.c \
-		lib/ft_substr.c
+		lib/ft_strncmp.c
     
 OBJ = $(SRC:.c=.o)
 

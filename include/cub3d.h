@@ -2,6 +2,7 @@
 #define CUB3D_H
 
 #include <stdlib.h>
+#include <stdio.h>
 #include <fcntl.h>
 #include <stddef.h>
 #include <unistd.h>
@@ -44,7 +45,7 @@ typedef struct s_game
 }t_game;
 
 int		is_valid(int ac, char *arg);
-char	**copy_file(int fd, char *line);
+char	**copy_file(int fd);
 int		is_parser_issue(char *arg, t_game *game);
 int		parse_checker(int ac, char **arg, t_game *game);
 
@@ -78,10 +79,14 @@ int		ft_is_map_start(char *line);
 int		ft_is_player_char(char c);
 int		ft_is_valid_map_char(char c);
 int		ft_line_length(char *line);
+char	**ft_split(char const *s, char c);
+int ft_strchr(char *str);
 int		ft_isspace(char *line);
 char	*ft_strdup(const char *s);
+char *ft_strjoin(char *s1, char *s2);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
 size_t	ft_strlen(const char *s);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
+char *get_next_line(int fd);
 
 #endif
