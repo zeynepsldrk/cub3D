@@ -61,11 +61,11 @@ int is_parser_issue(char *arg, t_game *game)
     return (0);
 }
 
-int parse_checker(int ac, char **arg, t_game game)
+int parse_checker(int ac, char **arg, t_game *game)
 {
     if (is_valid(ac, arg[1]))
         return (1);
-    if (is_parser_issue(arg[1], &game))
+    if (is_parser_issue(arg[1], game))
         return (1);
     return (0);
 }
