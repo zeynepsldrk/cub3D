@@ -42,9 +42,7 @@ int categorize_parser_checker(t_game *game)
 {
     if (extract_map(game))
         return (parser_error(game));
-    if(!extract_texture(game))
-        return (parser_error(game));
-    if(!extract_color(game))
+    if(extract_texture_and_color(game))
         return (parser_error(game));
     //buraya geldiğinde harita, texture ve color kontrolü bitmiş olacak
     //file free edilebilir
